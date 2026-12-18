@@ -1,0 +1,159 @@
+{ 
+
+  "mode": "All", 
+
+  "policyRule": { 
+
+    "if": { 
+
+      "allOf": [ 
+
+        { 
+
+          "field": "type", 
+
+          "equals": "Microsoft.Resources/subscriptions" RESOURCE TYPE)
+
+        }, 
+
+        { 
+
+          "anyOf": [ 
+
+            { 
+
+              "allOf": [ 
+
+                { 
+
+                  "value": "[subscription().displayName]", (VERIFY EXPRESSION)
+
+                  "like": "*-NPD" 
+
+                }, 
+
+                { 
+
+                  "anyOf": [ 
+
+                    { 
+
+                      "value": "<MGName>", (NEED TO MODIFY)
+
+                      "like": "*_PRD" 
+
+                    }, 
+
+                    { 
+
+                      "value": "<MGName>", (NEED TO MODIFY)
+
+                      "like": "*_SBX" 
+
+                    } 
+
+                  ] 
+
+                } 
+
+              ] 
+
+            }, 
+
+            { 
+
+              "allOf": [ 
+
+                { 
+
+                  "value": "[subscription().displayName]", (VERIFY EXPRESSION)
+
+                  "like": "*-PRD" 
+
+                }, 
+
+                { 
+
+                  "anyOf": [ 
+
+                    { 
+
+                      "value": "<MGName>", (NEED TO MODIFY)
+
+                      "like": "*_NPD" 
+
+                    }, 
+
+                    { 
+
+                      "value": "<MGName>", (NEED TO MODIFY)
+
+                      "like": "*_SBX" 
+
+                    } 
+
+                  ] 
+
+                } 
+
+              ] 
+
+            }, 
+
+            { 
+
+              "allOf": [ 
+
+                { 
+
+                  "value": "[subscription().displayName]", (VERIFY EXPRESSION)
+
+                  "like": "*-SBX" 
+
+                }, 
+
+                { 
+
+                  "anyOf": [ 
+
+                    { 
+
+                      "value": "<MGName>", (NEED TO MODIFY)
+
+                      "like": "*_NPD" 
+
+                    }, 
+
+                    { 
+
+                      "value": "<MGName>", (NEED TO MODIFY)
+
+                      "like": "*_PRD" 
+
+                    } 
+
+                  ] 
+
+                } 
+
+              ] 
+
+            } 
+
+          ] 
+
+        } 
+
+      ] 
+
+    }, 
+
+    "then": { 
+
+      "effect": "Deny" (VERIFY ENFORCEMENT SUPPORT)
+
+    } 
+
+  } 
+
+}
